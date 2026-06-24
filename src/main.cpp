@@ -7,13 +7,14 @@ bool shellstate = true;
 
 void reset() {
 
-	cout << "$ ";
+	cout << "\n$ ";
 	cin >> input;
 
 }
 
 void error() {
 	cout << input << ": command not found";
+	
 }
 
 int main() {
