@@ -19,13 +19,12 @@ int main() {
   cout << unitbuf;
   cerr << unitbuf;
 
-  if (input == "exit") {
-	  shellstate = false;
-	  exit;
-  }
-
+  start();
   while (shellstate == true) {
-	  start();
+	  if (input == "exit") {
+		  shellstate = false;
+		  exit;
+	  }
 	  error();
   }
 }
