@@ -22,8 +22,13 @@ int main() {
   cout << unitbuf;
   cerr << unitbuf;
 
+  if (input == "exit") {
+	  shellstate = false;
+  }
+
   while (shellstate == true) {
 	  reset();
 	  error();
+
   }
 }
