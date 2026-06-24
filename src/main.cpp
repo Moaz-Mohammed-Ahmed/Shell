@@ -5,16 +5,13 @@ using namespace std;
 string input;
 bool shellstate = true;
 
-void reset() {
-
+void start() {
 	cout << "$ ";
 	cin >> input;
-
 }
 
 void error() {
 	cout << input << ": command not found\n";
-	
 }
 
 int main() {
@@ -24,11 +21,11 @@ int main() {
 
   if (input == "exit") {
 	  shellstate = false;
+	  exit;
   }
 
   while (shellstate == true) {
-	  reset();
+	  start();
 	  error();
-
   }
 }
