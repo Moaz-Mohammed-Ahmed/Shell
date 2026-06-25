@@ -10,12 +10,6 @@ using namespace std;
 string input;
 bool shellstate = true;
 
-unordered_set<string> commands = {
-	"echo",
-	"exit",
-	"clear"
-};
-
 void start() {
 	cout << "$ ";
 	getline(cin, input);
@@ -40,7 +34,6 @@ string checkSyntax() {
 }
 
 void echo() {
-	if (checkSyntax() == "echo") {
 		if (input.size() <= 4) {
 			cout << '\n';
 			return;
@@ -50,13 +43,15 @@ void echo() {
 		}
 		cout << "\n";
 	}
+
+void exitShell() {
+	shellstate = false;
 }
 
-
 int main() {
-	unordered_map < string, function<void(); >> commands;
+	unordered_map < string, function<void() >> commands;
 
-	commands["echo"] echo;
+	commands["echo"] = echo;
 	commands["exit"] = exitShell;
 
   while (shellstate) {
