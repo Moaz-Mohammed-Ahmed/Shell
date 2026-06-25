@@ -1,13 +1,20 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <unordered_set>
+#include <unordered_map>
+#include <functional>
 
 using namespace std;
 
 string input;
 bool shellstate = true;
 
-//vector <string> shellSyntax = { "echo", "exit" };
+unordered_set<string> commands = {
+	"echo",
+	"exit",
+	"clear"
+};
 
 void start() {
 	cout << "$ ";
@@ -47,22 +54,25 @@ void echo() {
 
 
 int main() {
-  // Flush after every std::cout / std:cerr
-  cout << unitbuf;
-  cerr << unitbuf;
+	unordered_map < string, function<void(); >> commands;
+
+	commands["echo"] echo;
+	commands["exit"] = exitShell;
 
   while (shellstate) {
 	  start();
 
-	  if (input == "exit") {
-		  shellstate = false;
-		  break;
-	  }
-	  else if (checkSyntax() == "echo") {
-		  echo();
+	  string command = checkSyntax();
+
+	  auto it = commands.find(command);
+
+	  if (it != commands.end()) {
+		  it->second();
 	  }
 	  else {
 		  error();
 	  }
+
   }
+  return 0;
 }
