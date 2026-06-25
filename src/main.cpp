@@ -34,29 +34,35 @@ string checkSyntax() {
 
 void echo() {
 	if (checkSyntax() == "echo") {
-		for (int i = 5; i <= input.size(); i++) {
+		if (input.size() <= 4) {
+			cout << '\n';
+			return;
+		}
+		for (int i = 5; i < input.size(); i++) {
 			cout << input[i];
 		}
 		cout << "\n";
 	}
 }
 
-void exit() {
-	if (input == "exit") {
-		shellstate = false;
-		break;
-	}
-}
 
 int main() {
   // Flush after every std::cout / std:cerr
   cout << unitbuf;
   cerr << unitbuf;
 
-  while (shellstate == true) {
+  while (shellstate) {
 	  start();
-	  exit();
-	  echo();
 
+	  if (input == "exit") {
+		  shellstate = false;
+		  break;
+	  }
+	  else if (checkSyntax() == "echo") {
+		  echo();
+	  }
+	  else {
+		  error();
+	  }
   }
 }
