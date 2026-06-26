@@ -8,13 +8,14 @@ using namespace std;
 string input;
 bool shellstate = true;
 
+unordered_map <string, function<void()>> commands;
+
 void start() {
 	cout << "$ ";
 	getline(cin, input);
 }
 
 void error() {
-
 	cout << input << ": command not found\n";
 }
 
@@ -46,11 +47,35 @@ void exitShell() {
 	shellstate = false;
 }
 
+void typeCommand()
+{
+	string cmd = argument();
+
+	if (commands.find(cmd) != commands.end())
+	{
+		cout << cmd << " is a shell builtin\n";
+	}
+	else
+	{
+		cout << cmd << ": not found\n";
+	}
+}
+
+string argument()
+{
+	size_t pos = input.find(' ');
+
+	if (pos == string::npos)
+		return "";
+
+	return input.substr(pos + 1);
+}
+
 int main() {
-	unordered_map <string, function<void()>> commands;
 
 	commands["echo"] = echo;
 	commands["exit"] = exitShell;
+	commands["type"] = typeCommand;
 
   while (shellstate) {
 	  start();
