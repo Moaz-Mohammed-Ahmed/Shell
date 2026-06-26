@@ -2,6 +2,8 @@
 #include <string>
 #include <unordered_map>
 #include <functional>
+#include <unistd.h>
+#include <cstdlib>
 
 using namespace std;
 
@@ -65,11 +67,48 @@ void typeCommand()
 	if (commands.find(cmd) != commands.end())
 	{
 		cout << cmd << " is a shell builtin\n";
+		return;
 	}
-	else
+
+	char* pathEnv = getenv("PATH");
+
+	if (pathEnv == nullptr)
 	{
 		cout << cmd << ": not found\n";
+		return;
 	}
+
+	string pathString(pathEnv);
+
+	size_t start = 0;
+	size_t end;
+
+	while ((end = pathString.find(':', start)) != string::npos)
+	{
+		string dir = pathString.substr(start, end - start);
+
+		string fullPath = dir + "/" + cmd;
+
+		if (access(fullPath.c_str(), X_OK) == 0)
+		{
+			cout << cmd << " is " << fullPath << "\n";
+			return;
+		}
+
+		start = end + 1;
+	}
+
+	string dir = pathString.substr(start);
+
+	string fullPath = dir + "/" + cmd;
+
+	if (access(fullPath.c_str(), X_OK) == 0)
+	{
+		cout << cmd << " is " << fullPath << "\n";
+		return;
+	}
+
+	cout << cmd << ": not found\n";
 }
 
 int main() {
