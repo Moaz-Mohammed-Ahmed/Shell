@@ -47,6 +47,17 @@ void exitShell() {
 	shellstate = false;
 }
 
+string argument()
+{
+	size_t pos = input.find(' ');
+
+	if (pos == string::npos)
+		return "";
+
+	return input.substr(pos + 1);
+}
+
+
 void typeCommand()
 {
 	string cmd = argument();
@@ -59,16 +70,6 @@ void typeCommand()
 	{
 		cout << cmd << ": not found\n";
 	}
-}
-
-string argument()
-{
-	size_t pos = input.find(' ');
-
-	if (pos == string::npos)
-		return "";
-
-	return input.substr(pos + 1);
 }
 
 int main() {
