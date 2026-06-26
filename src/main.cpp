@@ -1,7 +1,5 @@
 #include <iostream>
 #include <string>
-#include <vector>
-#include <unordered_set>
 #include <unordered_map>
 #include <functional>
 
@@ -49,7 +47,7 @@ void exitShell() {
 }
 
 int main() {
-	unordered_map < string, function<void() >> commands;
+	unordered_map <string, function<void()>> commands;
 
 	commands["echo"] = echo;
 	commands["exit"] = exitShell;
