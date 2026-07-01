@@ -1,34 +1,41 @@
-[![progress-banner](https://backend.codecrafters.io/progress/shell/70786854-0184-4c09-a1c2-3d96dfe08ad2)](https://app.codecrafters.io/users/Moaz-Mohammed-Ahmed?r=2qF)
+# C++ Shell
 
-This is a starting point for C++ solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+A Unix-like shell built from scratch in C++ as part of the CodeCrafters Shell challenge.
+Work-in-progress Unix shell built in C++ as part of the CodeCrafters Shell challenge. New features are added incrementally with each completed stage.
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
+![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+## Features
 
-# Passing the first stage
+- Built-in commands
+- External command execution
+- PATH resolution
+- Command parsing
+- Quote handling
+- Cross-stage development with Git history
 
-The entry point for your `shell` implementation is in `src/main.cpp`. Study and
-uncomment the relevant code, then run the command below to execute the tests on
-our servers:
+> More features will be added as the challenge progresses.
 
-```sh
-codecrafters submit
-```
+## Tech Stack
 
-Time to move on to the next stage!
+- C++
+- Git
+- CodeCrafters
+- Unix/Linux
 
-# Stage 2 & beyond
+## Learning Goals
 
-Note: This section is for stages 2 and beyond.
+This project focuses on understanding:
 
-1. Ensure you have `cmake` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `src/main.cpp`.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+- Operating Systems
+- Process Management
+- Shell Architecture
+- Command Parsing
+- System Calls
+- Systems Programming
+
+---
+
+Built with ❤️ while completing the CodeCrafters "Build Your Own Shell" challenge.
